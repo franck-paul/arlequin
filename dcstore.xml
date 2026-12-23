@@ -5,11 +5,7 @@
     <version>2.42</version>
     <author>Oleksandr Syenchuk, Pierre Van Glabeke and contributors</author>
     <desc>Allows visitors choose a theme</desc>
-<<<<<<< HEAD
-    <file>https://github.com/franck-paul/arlequin/releases/download/v2.41/plugin-arlequin.zip</file>
-=======
     <file>https://github.com/JcDenis/arlequin/releases/download/v2.42/plugin-arlequin.zip</file>
->>>>>>> origin/master
     <da:dcmin>2.40</da:dcmin>
     <da:details>https://github.com/JcDenis/arlequin/blob/master/README.md</da:details>
     <da:support>https://github.com/JcDenis/arlequin/issues</da:support>
