@@ -76,9 +76,6 @@ class Frontend
             if ($theme !== '') {
                 self::switchTheme($theme);
             }
-        } else {
-            // Restore original theme
-            self::switchTheme();
         }
 
         App::behavior()->addBehaviors([
@@ -129,21 +126,11 @@ class Frontend
         $headers->append('Vary: Cookie');
     }
 
-    public static function switchTheme(?string $theme = null): void
+    /**
+     * Switch theme for the current page only, blog setting is not saved.
+     */
+    public static function switchTheme(string $theme): void
     {
-        if ($theme === null || $theme === '') {
-            // Restore original theme if any
-            $original = My::settings()->getStr('original', false);
-            if ($original !== '') {
-                // Restore initial theme
-                App::cache()->setAvoidCache(true);
-                App::blog()->settings()->get('system')->set('theme', $original);
-                App::frontend()->theme = $original;
-            }
-
-            return;
-        }
-
         $current = App::blog()->settings()->get('system')->getStr('theme', false);
         if ($current === $theme) {
             return;
@@ -154,9 +141,6 @@ class Frontend
         if (in_array($theme, $excluded, true)) {
             return;
         }
-
-        // Save original theme
-        My::settings()->put('original', $current);
 
         // Switch to temporary theme
         App::cache()->setAvoidCache(true);

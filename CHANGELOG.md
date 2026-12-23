@@ -1,3 +1,7 @@
+arlequin 2.42 - 2026.12.23
+===========================================================
+* [fix] Blog theme change had no effect for visitors without cookie (#11, #12)
+
 arlequin 2.41 - 2026.12.03
 ===========================================================
 * [fix] No more PHP notice on public pages from cookies names (blog uid larger than PHP_INT_MAX)
